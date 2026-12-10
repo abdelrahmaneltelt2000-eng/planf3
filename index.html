@@ -1377,7 +1377,7 @@ function saveSettings() { try { localStorage.setItem('ofd-settings', JSON.string
 /* ================= renderer ================= */
 const stage = $('#stage');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'default' }); }
+try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); }
 catch (e) { $('#err').style.display = 'grid'; $('#err').textContent = 'This scene needs WebGL, which this browser has turned off. Try another browser or device.'; throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.5));
 renderer.shadowMap.enabled = true;
@@ -1448,7 +1448,7 @@ const PMREM = new THREE.PMREMGenerator(renderer);
 scene.environment = PMREM.fromScene(new RoomEnvironment(), .04).texture;
 scene.environmentIntensity = .32;
 // photographed office lighting for realistic reflections (falls back to the room above until it loads)
-const TEXURL = {"carpet_arm.jpg": "assets/carpet_arm.b945effb44.jpg", "carpet_col.jpg": "assets/carpet_col.326b1fab72.jpg", "carpet_nrm.jpg": "assets/carpet_nrm.f5168e5475.jpg", "ceil_arm.jpg": "assets/ceil_arm.dddb339db1.jpg", "ceil_col.jpg": "assets/ceil_col.9bd5f623c6.jpg", "ceil_nrm.jpg": "assets/ceil_nrm.e823f87b87.jpg", "cwall_arm.jpg": "assets/cwall_arm.dd2f88d33f.jpg", "cwall_col.jpg": "assets/cwall_col.f1adcd0c3e.jpg", "cwall_nrm.jpg": "assets/cwall_nrm.18548c8935.jpg", "env.hdr": "assets/env.e44365e48a.hdr", "family.glb": "assets/family.ad553a3b27.glb", "family_mo.glb": "assets/family_mo.2d25de1cbd.glb", "hazards.glb": "assets/hazards.095ac01785.glb", "hazards_mo.glb": "assets/hazards_mo.f320873a65.glb", "ktile_arm.jpg": "assets/ktile_arm.e201e3ad35.jpg", "ktile_col.jpg": "assets/ktile_col.8a8ba3ea5a.jpg", "ktile_nrm.jpg": "assets/ktile_nrm.624494e636.jpg", "m_modern_arm_chair_01.glb": "assets/m_modern_arm_chair_01.bcc62364e9.glb", "m_potted_plant_02.glb": "assets/m_potted_plant_02.aeafe16dd0.glb", "m_potted_plant_02_lite.glb": "assets/m_potted_plant_02_lite.e75ae61ddf.glb", "m_potted_plant_04.glb": "assets/m_potted_plant_04.71a96b97b0.glb", "pconc_arm.jpg": "assets/pconc_arm.a25a57c02c.jpg", "pconc_col.jpg": "assets/pconc_col.1bfbb22bf0.jpg", "pconc_nrm.jpg": "assets/pconc_nrm.58dfd4877d.jpg", "planks_arm.jpg": "assets/planks_arm.7d31196686.jpg", "planks_col.jpg": "assets/planks_col.fa0bf5883f.jpg", "planks_nrm.jpg": "assets/planks_nrm.b1c4ed2414.jpg", "plaster_arm.jpg": "assets/plaster_arm.ac9b3796b2.jpg", "plaster_col.jpg": "assets/plaster_col.23668eaa60.jpg", "plaster_nrm.jpg": "assets/plaster_nrm.eb992d5146.jpg", "sconc_arm.jpg": "assets/sconc_arm.43006c4c6c.jpg", "sconc_col.jpg": "assets/sconc_col.15df088ad2.jpg", "sconc_nrm.jpg": "assets/sconc_nrm.f8524854e3.jpg", "sky.jpg": "assets/sky.fa47da352e.jpg", "villa.glb": "assets/villa.4b58716859.glb", "villa_lm.jpg": "assets/villa_lm.0bf49f8fb3.jpg", "villa_mo.glb": "assets/villa_mo.f45ae72558.glb", "wtile_arm.jpg": "assets/wtile_arm.eaa2e20a9a.jpg", "wtile_col.jpg": "assets/wtile_col.385532fa13.jpg", "wtile_nrm.jpg": "assets/wtile_nrm.1e59e7755b.jpg"};
+const TEXURL = {"carpet_arm.jpg": "assets/carpet_arm.b945effb44.jpg", "carpet_arm_s.jpg": "assets/carpet_arm_s.138abca272.jpg", "carpet_col.jpg": "assets/carpet_col.326b1fab72.jpg", "carpet_col_s.jpg": "assets/carpet_col_s.16ab89e872.jpg", "carpet_nrm.jpg": "assets/carpet_nrm.f5168e5475.jpg", "carpet_nrm_s.jpg": "assets/carpet_nrm_s.7c8738d648.jpg", "ceil_arm.jpg": "assets/ceil_arm.dddb339db1.jpg", "ceil_arm_s.jpg": "assets/ceil_arm_s.59b409a9fc.jpg", "ceil_col.jpg": "assets/ceil_col.9bd5f623c6.jpg", "ceil_col_s.jpg": "assets/ceil_col_s.8e55b17167.jpg", "ceil_nrm.jpg": "assets/ceil_nrm.e823f87b87.jpg", "ceil_nrm_s.jpg": "assets/ceil_nrm_s.8f9e5a204d.jpg", "cwall_arm.jpg": "assets/cwall_arm.dd2f88d33f.jpg", "cwall_arm_s.jpg": "assets/cwall_arm_s.f549c2a424.jpg", "cwall_col.jpg": "assets/cwall_col.f1adcd0c3e.jpg", "cwall_col_s.jpg": "assets/cwall_col_s.544569f5fc.jpg", "cwall_nrm.jpg": "assets/cwall_nrm.18548c8935.jpg", "cwall_nrm_s.jpg": "assets/cwall_nrm_s.a55f534bfa.jpg", "env.hdr": "assets/env.e44365e48a.hdr", "family.glb": "assets/family.ad553a3b27.glb", "family_mo.glb": "assets/family_mo.2d25de1cbd.glb", "hazards.glb": "assets/hazards.095ac01785.glb", "hazards_mo.glb": "assets/hazards_mo.f320873a65.glb", "ktile_arm.jpg": "assets/ktile_arm.e201e3ad35.jpg", "ktile_arm_s.jpg": "assets/ktile_arm_s.738b286483.jpg", "ktile_col.jpg": "assets/ktile_col.8a8ba3ea5a.jpg", "ktile_col_s.jpg": "assets/ktile_col_s.3324a851f7.jpg", "ktile_nrm.jpg": "assets/ktile_nrm.624494e636.jpg", "ktile_nrm_s.jpg": "assets/ktile_nrm_s.93ff8f6b52.jpg", "m_modern_arm_chair_01.glb": "assets/m_modern_arm_chair_01.bcc62364e9.glb", "m_modern_arm_chair_01_mo.glb": "assets/m_modern_arm_chair_01_mo.a45620cb1f.glb", "m_potted_plant_02.glb": "assets/m_potted_plant_02.aeafe16dd0.glb", "m_potted_plant_02_lite.glb": "assets/m_potted_plant_02_lite.e75ae61ddf.glb", "m_potted_plant_02_lite_mo.glb": "assets/m_potted_plant_02_lite_mo.3bb0a9c9ad.glb", "m_potted_plant_04.glb": "assets/m_potted_plant_04.71a96b97b0.glb", "m_potted_plant_04_mo.glb": "assets/m_potted_plant_04_mo.ee2a6e62ea.glb", "pconc_arm.jpg": "assets/pconc_arm.a25a57c02c.jpg", "pconc_arm_s.jpg": "assets/pconc_arm_s.ddef72f609.jpg", "pconc_col.jpg": "assets/pconc_col.1bfbb22bf0.jpg", "pconc_col_s.jpg": "assets/pconc_col_s.e83f63aed9.jpg", "pconc_nrm.jpg": "assets/pconc_nrm.58dfd4877d.jpg", "pconc_nrm_s.jpg": "assets/pconc_nrm_s.08fcaadfea.jpg", "planks_arm.jpg": "assets/planks_arm.7d31196686.jpg", "planks_arm_s.jpg": "assets/planks_arm_s.2e71b7fd0d.jpg", "planks_col.jpg": "assets/planks_col.fa0bf5883f.jpg", "planks_col_s.jpg": "assets/planks_col_s.f69a0b9761.jpg", "planks_nrm.jpg": "assets/planks_nrm.b1c4ed2414.jpg", "planks_nrm_s.jpg": "assets/planks_nrm_s.684b7ffeb4.jpg", "plaster_arm.jpg": "assets/plaster_arm.ac9b3796b2.jpg", "plaster_arm_s.jpg": "assets/plaster_arm_s.a244a1bc13.jpg", "plaster_col.jpg": "assets/plaster_col.23668eaa60.jpg", "plaster_col_s.jpg": "assets/plaster_col_s.a69f31cb28.jpg", "plaster_nrm.jpg": "assets/plaster_nrm.eb992d5146.jpg", "plaster_nrm_s.jpg": "assets/plaster_nrm_s.8e8e27e565.jpg", "sconc_arm.jpg": "assets/sconc_arm.43006c4c6c.jpg", "sconc_arm_s.jpg": "assets/sconc_arm_s.619349dc5d.jpg", "sconc_col.jpg": "assets/sconc_col.15df088ad2.jpg", "sconc_col_s.jpg": "assets/sconc_col_s.3e85feb32a.jpg", "sconc_nrm.jpg": "assets/sconc_nrm.f8524854e3.jpg", "sconc_nrm_s.jpg": "assets/sconc_nrm_s.614286feba.jpg", "sky.jpg": "assets/sky.fa47da352e.jpg", "sky_s.jpg": "assets/sky_s.1d793aba1b.jpg", "villa.glb": "assets/villa.4b58716859.glb", "villa_lm.jpg": "assets/villa_lm.0bf49f8fb3.jpg", "villa_mo.glb": "assets/villa_mo.f45ae72558.glb", "wtile_arm.jpg": "assets/wtile_arm.eaa2e20a9a.jpg", "wtile_arm_s.jpg": "assets/wtile_arm_s.c4ca3ad6c1.jpg", "wtile_col.jpg": "assets/wtile_col.385532fa13.jpg", "wtile_col_s.jpg": "assets/wtile_col_s.1bb5aaf2cb.jpg", "wtile_nrm.jpg": "assets/wtile_nrm.1e59e7755b.jpg", "wtile_nrm_s.jpg": "assets/wtile_nrm_s.61987044d4.jpg"};
 const assetUrl = f => (TEXURL && TEXURL[f]) || 'assets/web/' + f;
 if (!FLAGS.has('noenv')) new RGBELoader().load(assetUrl('env.hdr'), t => { t.mapping = THREE.EquirectangularReflectionMapping; const old = scene.environment; scene.environment = PMREM.fromEquirectangular(t).texture; t.dispose(); if (old) old.dispose(); scene.environmentIntensity = .55; }, undefined, () => {});
 const SCALE = { value: 500 };
@@ -1460,6 +1460,7 @@ function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   if (!w || !h) return; // hidden or minimised: keep the last size (a zero-size frame buffer warns in the console)
   renderer.setSize(w, h); composer.setSize(w, h);
+  if (bloom.quarter) { const b = renderer.getDrawingBufferSize(new THREE.Vector2()); bloom.setSize(Math.max(1, b.x >> 1), Math.max(1, b.y >> 1)); } // the bloom works at half of its usual size
   camera.aspect = w / h; camera.updateProjectionMatrix();
   const b = renderer.getDrawingBufferSize(new THREE.Vector2());
   SCALE.value = b.y / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
@@ -1598,7 +1599,7 @@ const planTex = tex(384, 288, (x, w, h) => {
 function texCap(file) {
   const lvl = SETTINGS.gfx && SETTINGS.gfx !== 'auto' ? SETTINGS.gfx : detectGfx();
   const sky = /^sky\./.test(file), detail = /_(nrm|arm)\./.test(file);
-  if (lvl === 'balanced') return sky ? 2048 : detail ? 512 : 1024;
+  if (lvl === 'balanced' || lvl === 'low') return sky ? 2048 : detail ? 512 : 1024;
   if (lvl === 'high') return sky ? 4096 : detail ? 1024 : 2048;
   return 0;
 }
@@ -1607,10 +1608,12 @@ const texLoader = new THREE.TextureLoader(), imgLoader = new THREE.ImageLoader()
 // (about 14 MB) wait until the street is up or an office mission starts, so they do not slow the start (9 Dec 2026).
 const LATER = { on: HUB.use(), q: [] };
 function ldLater(f) { if (LATER.on) LATER.q.push(f); else f(); }
+LATER.urls = []; const PTX = { n: 0, ok: 0 }; // PTX: photo textures asked for / arrived (or given up)
 function ldFlush() { if (!LATER.on) return; LATER.on = false; LATER.q.splice(0).forEach(f => f()); }
+const PTEX_S = /^(carpet|plaster|cwall|ceil|planks|ktile|wtile|pconc|sconc)_(col|nrm|arm)\.jpg$|^sky\.jpg$/;
 function ptex(file, srgb) {
   if (TXC[file]) return TXC[file];
-  const t = new THREE.Texture(), url = assetUrl(file); let tries = 0;
+  const t = new THREE.Texture(), url = assetUrl(PTEX_S.test(file) ? file.replace('.jpg', '_s.jpg') : file); let tries = 0;
   if (FLAGS.has('notex') || (FLAGS.has('nonrm') && /_(nrm|arm)\./.test(file)) || (FLAGS.has('noarm') && /_arm\./.test(file)) || (FLAGS.has('nonrmonly') && /_nrm\./.test(file))) return TXC[file] = t;
   const cap = texCap(file);
   const go = () => imgLoader.load(url, img => {
@@ -1619,7 +1622,9 @@ function ptex(file, srgb) {
       createImageBitmap(img, { resizeWidth: cap, resizeHeight: Math.round(cap * img.height / img.width), resizeQuality: 'high', imageOrientation: 'flipY' })
         .then(b => { t.image = b; t.flipY = false; t.needsUpdate = true; }).catch(() => { t.image = img; t.needsUpdate = true; });
     } else { t.image = img; t.needsUpdate = true; }
-  }, undefined, () => { if (++tries < 5) setTimeout(go, 500 * tries); });
+    PTX.ok++;
+  }, undefined, () => { if (++tries < 5) setTimeout(go, 500 * tries); else PTX.ok++; });
+  PTX.n++; if (LATER.on && url && !url.startsWith('data:')) LATER.urls.push(url);
   ldLater(go);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ANISO; if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   return TXC[file] = t;
@@ -3503,13 +3508,14 @@ function propLoader() {
   });
   return gl;
 }
-const PROPS = {};
+const PROPS = {}, PROP_NAMES = ['potted_plant_02', 'potted_plant_04', 'modern_arm_chair_01'];
+const propFile = name => moName('m_' + name + (name === 'potted_plant_02' ? '_lite' : '') + '.glb');
 function loadProp(name) {
   return PROPS[name] || (PROPS[name] = new Promise(res => {
     let tries = 0;
     const retry = err => { if (++tries < 4) setTimeout(go, 600 * tries); else { console.warn('Prop failed: ' + name, err || 'timeout'); res(null); } };
     const go = () => { let done = false; const tm = setTimeout(() => { if (!done) { done = true; retry(); } }, 15000);
-      propLoader().load(assetUrl('m_' + name + (name === 'potted_plant_02' ? '_lite' : '') + '.glb'), g => { if (done) return; done = true; clearTimeout(tm); res(g.scene); }, undefined, err => { if (done) return; done = true; clearTimeout(tm); retry(err); }); };
+      propLoader().load(assetUrl(propFile(name)), g => { if (done) return; done = true; clearTimeout(tm); res(g.scene); }, undefined, err => { if (done) return; done = true; clearTimeout(tm); retry(err); }); };
     go();
   }));
 }
@@ -5198,7 +5204,7 @@ const SET_UI = [
   { tab: 'controls', key: 'look', label: 'Look sensitivity', sub: 'How fast the camera turns when you drag', type: 'range', min: .3, max: 2.5, step: .05, fmt: v => v.toFixed(2) + '×' },
   { tab: 'controls', key: 'invertY', label: 'Invert vertical look', type: 'toggle' },
   { tab: 'controls', key: 'ads', label: 'Close-up aim while spraying', sub: 'First-person view of your hand and the fire while you spray (V)', type: 'toggle' },
-  { tab: 'display', key: 'gfx', label: 'Graphics quality', sub: 'Auto picks the best setting for this computer', type: 'seg', opts: [['auto', 'Auto'], ['ultra', 'Ultra'], ['high', 'High'], ['balanced', 'Balanced']] },
+  { tab: 'display', key: 'gfx', label: 'Graphics quality', sub: 'Auto picks the best setting for this computer', type: 'seg', opts: [['auto', 'Auto'], ['ultra', 'Ultra'], ['high', 'High'], ['balanced', 'Balanced'], ['low', 'Light']] },
   { tab: 'display', key: 'motion', label: 'Motion and animations', sub: 'Reduced turns off screen animations and the intro', type: 'seg', opts: [['full', 'Full'], ['reduced', 'Reduced']] },
   { tab: 'display', key: 'shake', label: 'Camera shake', sub: 'On blasts, shocks and fireballs', type: 'toggle' },
   { tab: 'display', key: 'fps', label: 'Show frame rate', type: 'toggle' },
@@ -6909,7 +6915,7 @@ function villaReapply() { // also called after a graphics-quality change while i
   // 125 % scaling were drawn at 80 % and stretched); High / Ultra draw 1.25× / 1.5× and scale down, which smooths the edges.
   // The automatic step-down still drops to Balanced if the frame rate falls.
   const G = GFX[gfxLevel] || GFX.ultra, dpr = devicePixelRatio || 1;
-  const pr = FLAGS.has('lite') ? .5 : gfxLevel === 'balanced' ? Math.min(dpr, 1.25) : Math.max(Math.min(dpr, 2), G.pr);
+  const pr = FLAGS.has('lite') ? .5 : gfxLevel === 'low' ? Math.min(dpr, 1) : gfxLevel === 'balanced' ? Math.min(dpr, 1.25) : Math.max(Math.min(dpr, 2), G.pr);
   setPR(pr);
   const N = VILLA.night ? NIGHT : null; // module 1.3 plays at midnight with the lights off
   scene.environmentIntensity = N ? N.env : VTUNE.env; renderer.toneMappingExposure = N ? N.exp : VTUNE.exp; gtao.blendIntensity = N ? N.ao : VTUNE.ao;
@@ -7766,10 +7772,13 @@ function bldSetF(n) { BLD.f = n; BLD.y = BLD_Y[n - 1]; BLD.occ = BLD.occF[n - 1]
 function hubInHouse(x, z) { const h = VILLA.house; return h[1] > h[0] && x > h[0] && x < h[1] && z > h[2] && z < h[3]; }
 function hubWalkIn(x, z) { for (const r of HR.walk) if (x >= r[0] && x <= r[1] && z >= r[2] && z <= r[3]) return true; return false; }
 // lnf (9 Dec 2026, performance): the street's merged meshes are cut into map squares of this size (metres) so frustum culling works
-const HUB_CELL = +new URLSearchParams(location.search).get('cell') || 48;
-function hubBuild() {
-  const G = new THREE.Group(); G.position.set(-VILLA.g.position.x, 0, -VILLA.g.position.z); G.name = 'HUB'; VILLA.g.add(G); HUB.g = G;
+const HUB_CELL = +new URLSearchParams(location.search).get('cell') || (coarse ? 120 : 48);
+async function hubBuild(Y) {
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
+  const G = new THREE.Group(); G.position.set(-VILLA.g.position.x, 0, -VILLA.g.position.z); G.name = 'HUB'; G.visible = false; VILLA.g.add(G); HUB.g = G;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const M = hubMats(), own = [], occ = [], B = new Map(), FX = { lamps: [], engines: [] }, MB = [];
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const put = (m, g, s) => {
     if (g.index) g = g.toNonIndexed();
     if (!g.attributes.normal) g.computeVertexNormals();
@@ -7782,15 +7791,24 @@ function hubBuild() {
     g.computeBoundingBox(); const bb = g.boundingBox, cell = Math.floor((bb.min.x + bb.max.x) / 2 / HUB_CELL) + ',' + Math.floor((bb.min.z + bb.max.z) / 2 / HUB_CELL);
     let C = B.get(m); if (!C) B.set(m, C = new Map()); let L = C.get(cell); if (!L) C.set(cell, L = []); L.push(g); return g;
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const box = (m, x0, x1, y0, y1, z0, z1, s) => put(m, new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), s);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const rbox = (m, x0, x1, y0, y1, z0, z1, r, s) => put(m, new RoundedBoxGeometry(x1 - x0, y1 - y0, z1 - z0, 2, r).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), s);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const cyl = (m, x, z, y0, y1, r0, r1 = r0, seg = 16, s) => put(m, new THREE.CylinderGeometry(r1, r0, y1 - y0, seg).translate(x, (y0 + y1) / 2, z), s);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const col = (x0, x1, z0, z1) => own.push({ x0, x1, z0, z1 });
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const occB = (x0, x1, z0, z1, y1) => occ.push(new THREE.BoxGeometry(x1 - x0, y1, z1 - z0).translate((x0 + x1) / 2, y1 / 2, (z0 + z1) / 2));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const bake = grp => { grp.updateMatrixWorld(true); grp.traverse(o => { if (o.isMesh) put(o.material, o.geometry.clone().applyMatrix4(o.matrixWorld), false); }); };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const plane = (m, w, h, ry, x, y, z, s) => put(m, new THREE.PlaneGeometry(w, h).rotateY(ry).translate(x, y, z), s);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const FACE = { 'z+': 0, 'z-': Math.PI, 'x+': Math.PI / 2, 'x-': -Math.PI / 2 };
   // a lit window on a wall face, with a stone surround and a sill (cell: 0 warm, 1 blinds, 2 TV, 3 dark)
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const win = (face, c, w0, y0, y1, w, cell, fr = M.trim) => {
     const g = new THREE.PlaneGeometry(w, y1 - y0), q = cell % 2, r = cell >> 1, uv = g.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (q + uv.getX(i)) / 2, 1 - (r + 1 - uv.getY(i)) / 2);
@@ -7800,47 +7818,78 @@ function hubBuild() {
     fb(-w / 2 - .12, -w / 2, y0, y1, .07); fb(w / 2, w / 2 + .12, y0, y1, .07); fb(-w / 2 - .12, w / 2 + .12, y1, y1 + .14, .09); fb(-w / 2 - .18, w / 2 + .18, y0 - .1, y0, .14);
   };
   // fake light: a warm pool on the ground (cut to the road or a pavement, so it never floats) and a wash up a wall
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const ROAD = [10.62, 18.38], PN = [6, 10.4], PS = [18.6, 24.6];
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const poolR = (cx, cz, r, band, y, m) => {
     const x0 = cx - r, x1 = cx + r, z0 = Math.max(cz - r, band[0]), z1 = Math.min(cz + r, band[1]); if (z1 <= z0) return;
     const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, y, (z0 + z1) / 2), p = g.attributes.position, uv = g.attributes.uv;
     for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - cx) / (2 * r) + .5, (p.getZ(i) - cz) / (2 * r) + .5);
     put(m, g, false);
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const pool = (cx, cz, r, m = M.pool) => { poolR(cx, cz, r, ROAD, .014, m); poolR(cx, cz, r, PN, .134, m); poolR(cx, cz, r, PS, .134, m); };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const wash = (face, c, w0, y0, y1, w) => { const s = face[1] === '+' ? 1 : -1, g = new THREE.PlaneGeometry(w, y1 - y0).rotateY(FACE[face]); g.translate(face[0] === 'z' ? w0 : c + s * .02, (y0 + y1) / 2, face[0] === 'z' ? c + s * .02 : w0); put(M.wash, g, false); };
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- ground, road, kerbs, pavements, markings ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   put(M.sand, new THREE.PlaneGeometry(300, 280).rotateX(-Math.PI / 2).translate(312, -.03, 40));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.asph, 196, 430, -.3, 0, 10.5, 18.5);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.paver, 196, 260, -.3, .12, 6, 10.45); box(M.conc, 260, 282, -.3, .12, 6, 10.45); box(M.paver, 282, 430, -.3, .12, 6, 10.45);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.paver, 232, 394, -.3, .12, 18.55, 24.6); box(M.trim, 230, 396, -.3, .14, 24.6, 24.75); // cut where the avenues meet the street
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const kerb = (m, x0, x1, north) => {
     const s = new THREE.Shape(), z0 = north ? 10.4 : 18.6, f = north ? 1 : -1;
     [[z0, -.12], [z0 + f * .22, -.12], [z0 + f * .22, .1], [z0 + f * .18, .15], [z0, .15]].forEach(([z, y], i) => i ? s.lineTo(-z, y) : s.moveTo(-z, y));
     const g = new THREE.ExtrudeGeometry(s, { depth: x1 - x0, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(x0, 0, 0); put(m, g);
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   kerb(M.kerb, 196, 260, true); kerb(M.kerbY, 260, 282, true); kerb(M.kerb, 282, 288, true); kerb(M.kerbR, 288, 292, true); kerb(M.kerb, 292, 430, true);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   kerb(M.kerb, 232, 324, false); kerb(M.kerbR, 324, 328, false); kerb(M.kerb, 328, 394, false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const mk = (m, x0, x1, z0, z1, y = .004) => put(m, new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, y, (z0 + z1) / 2));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 216; x < 410; x += 6) if (x + 3 < 303.6 || x > 315) mk(M.paint, x, x + 3, 14.43, 14.57);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of [[214.5, 303.6], [315, 411.5]]) mk(M.paint, a, b, 10.98, 11.1);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of [[233, 303.6], [315, 393]]) mk(M.paint, a, b, 17.9, 18.02); // the south edge line stops at the avenues
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let k = 0; k < 7; k++) mk(M.paint, 305.4 + k * 1.1, 305.95 + k * 1.1, 10.9, 18.1, .005);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of [[303.8, 304.2], [314.3, 314.7]]) mk(M.paint, a, b, a < 310 ? 10.95 : 14.5, a < 310 ? 14.5 : 18.05, .005);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const c of [263.5, 271, 278.5]) put(M.hatch, new THREE.PlaneGeometry(4.4, 3.7).rotateX(-Math.PI / 2).translate(c, .126, 8.2), false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   put(M.keep, new THREE.PlaneGeometry(6, 1.5).rotateX(-Math.PI / 2).translate(267, .006, 12.4), false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const z of [12.0, 13.25, 15.75, 17.0]) put(M.tyre, new THREE.PlaneGeometry(234, .6).rotateX(-Math.PI / 2).translate(313, .003, z), false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z] of [[276, 14.0], [331, 13.1], [349, 16.2], [292, 16.3]]) put(M.manhole, new THREE.CircleGeometry(.42, 28).rotateX(-Math.PI / 2).translate(x, .007, z), false);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the fire station (x 260–282, z −10…6) ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const SF = 6, BAYS = [263.5, 271, 278.5], BW = 4.6, BH = 4.7;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 260, 282, 0, 8.8, -10, -6); box(M.stone, 260, 282, 4.75, 8.8, -6, 5.4);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 260, 261.4, 0, 4.75, -6, 5.4); box(M.stone, 265.6, 282, 0, 4.75, -6, 5.4);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const piers = [[260, BAYS[0] - BW / 2], [BAYS[0] + BW / 2, BAYS[1] - BW / 2], [BAYS[1] + BW / 2, BAYS[2] - BW / 2], [BAYS[2] + BW / 2, 282]];
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   piers.forEach(([a, b]) => { box(M.stone, a, b, 0, BH, 5.4, SF); box(M.stoneDk, a - .02, b + .02, 0, .5, 5.4, SF + .06); });
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 260, 282, BH, 8.8, 5.4, SF);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.red, 259.95, 282.05, 4.75, 6.05, SF, SF + .12);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   BAYS.forEach((c, i) => {
     const a = c - BW / 2, b = c + BW / 2;
     box(M.red, a - .14, a, 0, BH, SF - .12, SF + .06); box(M.red, b, b + .14, 0, BH, SF - .12, SF + .06);
@@ -7848,71 +7897,110 @@ function hubBuild() {
     if (i) { plane(M.shutter, BW, BH - .45, 0, c, (BH - .45) / 2, 5.62); box(M.dark, a, b, 0, .08, 5.56, 5.7); }
   });
   // the open bay: lit inside, the crew's lockers and helmets on the back wall, a second engine ready to go
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   plane(M.bayWall, 4.2, 4.75, 0, 263.5, 2.375, -5.97, false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   plane(M.plasterW, 11.4, 4.75, Math.PI / 2, 261.42, 2.375, -.3); plane(M.plasterW, 11.4, 4.75, -Math.PI / 2, 265.58, 2.375, -.3);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   put(M.plasterW, new THREE.PlaneGeometry(4.2, 11.4).rotateX(Math.PI / 2).translate(263.5, 4.73, -.3));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [262.4, 264.6]) box(M.lamp, x - .06, x + .06, 4.66, 4.72, -5.2, 4.6);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.conc, 261.4, 265.6, -.05, .015, -6, 5.4);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   poolR(263.5, -.4, 5.2, [-6, 5.4], .02, M.poolCool);
   // crew rooms upstairs, a stepped parapet, the hose tower with its beacon
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let k = 0; k < 7; k++) win('z+', SF, 261.6 + k * 3.13, 6.45, 8.0, 1.2, [0, 1, 0, 0, 2, 1, 0][k]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let k = 0; k < 3; k++) { win('x+', 282, -7.5 + k * 4.6, 6.45, 8.0, 1.2, [1, 0, 3][k]); win('x+', 282, -7.5 + k * 4.6, 1.5, 3.1, 1.2, [0, 1, 0][k]); win('x-', 260, -7.5 + k * 4.6, 6.45, 8.0, 1.2, [0, 3, 1][k]); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.trim, 259.92, 282.08, 8.8, 9.0, -10.08, SF + .08);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 260.55; x < 282; x += 1.1) { box(M.stone, x - .31, x + .31, 9.0, 9.2, SF - .25, SF + .02); box(M.stone, x - .19, x + .19, 9.2, 9.38, SF - .25, SF + .02); box(M.stone, x - .07, x + .07, 9.38, 9.54, SF - .25, SF + .02); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 276.6, 281.4, 8.8, 17.2, -9.4, -4.6); box(M.trim, 276.5, 281.5, 17.2, 17.45, -9.5, -4.5);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.glass, 278.62, 279.38, 10, 15.8, -4.62, -4.55); box(M.glass, 281.4, 281.47, 10, 15.8, -7.4, -6.6);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.beacon, 278.8, 279.2, 17.45, 17.75, -7.2, -6.8);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of piers) { const px = (a + b) / 2; box(M.dark, px - .16, px + .16, 4.08, 4.3, SF, SF + .3); box(M.lamp, px - .12, px + .12, 4.06, 4.08, SF + .03, SF + .27); wash('z+', SF, px, 1.4, 4.06, 2.4); poolR(px, 7.2, 3.4, PN, .134, M.pool); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   col(260, 282, -10, 6.1); occB(260, 282, -10, 6, 9.5);
   // the engines: one parked at the kerb with its beacons turning, one inside the open bay
   // the one at the kerb is live (not baked): the player can drive it (hubDrive). Its shadow and camera occluder ride with it.
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   { const e1 = hubEngine(THREE); hubLiveEngine(e1); e1.root.rotation.y = -Math.PI / 2; e1.root.position.set(281.2, 0, 12.15); G.add(e1.root); FX.engines.push(e1); HUB.eng = e1;
     const b1 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 7.2).rotateX(-Math.PI / 2), M.blob); b1.position.y = .012; b1.renderOrder = 1; b1.userData.noAO = true; e1.root.add(b1);
     const eo = new THREE.Mesh(new THREE.BoxGeometry(2.3, 3, 6.2).translate(0, 1.5, 0), new THREE.MeshBasicMaterial()); eo.visible = false; e1.root.add(eo); HUB.engOcc = eo;
     const e2 = hubEngine(THREE); e2.root.rotation.y = Math.PI; e2.root.position.set(263.5, 0, 1.9); bake(e2.root); FX.engines.push(e2); }
   // parked cars along the kerbs (a white and a silver one opposite the villa, a black one by the mall, a red one further on)
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [k, c, mt, x, z, ry] of [['suv', 0xf2f1ec, .1, 287.6, 17.3, Math.PI], ['sedan', 0xa9afb5, .6, 294.2, 17.4, Math.PI], ['suv', 0x15171a, .5, 334.5, 11.7, 0], ['sedan', 0x8e1a1c, .4, 343.5, 17.4, Math.PI]]) {
     const car = hubCar(k, c, mt); car.rotation.y = ry; car.position.set(x, 0, z); bake(car); col(x - 2.45, x + 2.45, z - 1.0, z + 1.0); occB(x - 2.4, x + 2.4, z - .95, z + .95, 1.5);
   }
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- between the station and the villa: a narrow plot ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 282, 287.45, 0, 1.9, 5.85, 6.15); box(M.trim, 281.95, 287.5, 1.9, 2.02, 5.8, 6.2); col(282, 287.45, 5.8, 6.2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.green, 282.6, 283.9, .12, 1.5, 6.2, 6.75); box(M.dark, 282.65, 283.85, 1.5, 1.56, 6.18, 6.78); for (const x of [282.9, 283.6]) box(M.iron, x - .1, x + .1, .9, 1.2, 6.75, 6.77); col(282.6, 283.9, 6.15, 6.8);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubPalm(put, M, 284.8, 1.2, 7.4, 21);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the villa's front: low wall, gate pillars with lanterns, open iron gates ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x0, x1] of [[287.45, 287.75], [312.25, 312.55]]) { box(M.stone, x0, x1, 0, 1.9, -10.3, 6.15); box(M.trim, x0 - .05, x1 + .05, 1.9, 2.02, -10.35, 6.2); col(x0, x1, -10.3, 6.15); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x0, x1] of [[287.45, 296.9], [303.4, 312.55]]) {
     box(M.stone, x0, x1, 0, 1.2, 5.85, 6.15); box(M.trim, x0 - .03, x1 + .03, 1.2, 1.3, 5.8, 6.2); col(x0, x1, 5.8, 6.2);
     for (let x = x0 + .25; x < x1; x += (x1 - x0 - .5) / Math.max(1, Math.round((x1 - x0) / 3.2))) { box(M.stone, x - .25, x + .25, 0, 1.6, 5.75, 6.25); box(M.trim, x - .3, x + .3, 1.6, 1.7, 5.7, 6.3); }
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [297.2, 303.1]) {
     box(M.stone, x - .32, x + .32, 0, 2.5, 5.68, 6.32); box(M.trim, x - .38, x + .38, 2.5, 2.62, 5.62, 6.38); col(x - .32, x + .32, 5.68, 6.32);
     box(M.iron, x - .16, x + .16, 2.62, 2.66, 5.84, 6.16); box(M.lantern, x - .12, x + .12, 2.66, 3.02, 5.88, 6.12);
     for (const [dx, dz] of [[-.13, -.13], [.13, -.13], [-.13, .13], [.13, .13]]) box(M.iron, x + dx - .015, x + dx + .015, 2.66, 3.02, 6 + dz - .015, 6 + dz + .015);
     put(M.iron, new THREE.ConeGeometry(.22, .2, 4).rotateY(Math.PI / 4).translate(x, 3.12, 6)); wash('z+', 6.32, x, .4, 2.5, 1.5); poolR(x, 7.0, 2.6, PN, .134, M.pool);
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [hx, s] of [[297.55, 1], [302.75, -1]]) { // gate leaves swung open into the courtyard
     box(M.iron, hx - .03, hx + .03, 1.85, 1.95, 3.2, 5.9); box(M.iron, hx - .03, hx + .03, .05, .15, 3.2, 5.9); box(M.iron, hx - .03, hx + .03, 1.0, 1.06, 3.2, 5.9); box(M.iron, hx - .035, hx + .035, .05, 1.95, 5.8, 5.9);
     for (let z = 3.5; z < 5.7; z += .55) put(M.iron, new THREE.TorusGeometry(.13, .012, 5, 16).rotateY(Math.PI / 2).translate(hx, 1.43, z));
     for (let z = 3.35; z < 5.85; z += .16) box(M.iron, hx - .012, hx + .012, .15, 1.85, z - .012, z + .012);
     box(M.iron, hx - .04, hx + .04, .05, 1.95, 3.15, 3.25); col(hx - .1, hx + .1, 3.15, 5.9);
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 293.6, 296.8, 0, .88, 6.22, 6.62); box(M.trim, 293.55, 296.85, .88, .92, 6.18, 6.66); col(293.6, 296.8, 6.15, 6.66);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubBush(put, M.bloom, 295.7, 1.45, 5.55, 1.3, .55, .35, 46, hRng(31)); hubBush(put, M.bloom, 304.7, 1.4, 5.55, 1.4, .5, .35, 46, hRng(32));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubBush(put, M.bloom, 289.2, 1.3, 5.6, 1.1, .5, .3, 34, hRng(33));
   // the front door is open: you can walk into the house from the street (owner, 9 Dec 2026)
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- next door (x 312.5–322): a walled house with a closed gate ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 312.55, 322, 0, 2.0, 5.85, 6.15); box(M.trim, 312.5, 322.05, 2.0, 2.12, 5.8, 6.2); col(312.55, 322, 5.8, 6.2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.iron, 315.6, 318.4, .05, 1.95, 6.15, 6.2); for (let x = 315.75; x < 318.3; x += .19) box(M.galv, x - .015, x + .015, .15, 1.85, 6.19, 6.23);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(313.4, 321.6, -10, -1.4, 'z+', 41, [0, 3], [1, 0]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubPalm(put, M, 320.4, 1.3, 8.2, 22);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the mall (x 322–352, z −12…6), closed behind a "coming soon" hoarding ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const MF = 6;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stoneL, 322, 352, 0, 11, -12, 4.6);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stoneL, 322, 330.4, 5, 11, 4.6, MF); box(M.stoneL, 343.6, 352, 5, 11, 4.6, MF);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b, cell] of [[322, 330.4, 0], [343.6, 352, 2]]) {
     box(M.stoneL, a, a + .5, 0, 5, 4.6, MF + .05); box(M.stoneL, b - .5, b, 0, 5, 4.6, MF + .05);
     const g = new THREE.PlaneGeometry(b - a - 1, 4.55), uv = g.attributes.uv, q = cell % 2, r = cell >> 1;
@@ -7924,43 +8012,73 @@ function hubBuild() {
     sg.translate((a + b) / 2, 5.55, MF + .07); put(M.shopSign, sg, false); box(M.dark, a + .6, b - .6, 5.06, 6.04, MF, MF + .06);
     poolR((a + b) / 2, 8.2, 4.5, PN, .134, M.pool);
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stoneL, 330.4, 331, 0, 7.9, 4.6, 6.35); box(M.stoneL, 343, 343.6, 0, 7.9, 4.6, 6.35); box(M.stoneL, 330.4, 343.6, 7.4, 11, 4.6, MF);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   { const g = new THREE.PlaneGeometry(12, 7.3), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (1 + uv.getX(i)) / 2, 1 - (2 - uv.getY(i)) / 2); g.translate(337, 3.65, 4.72); put(M.shop, g, false); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 331; x <= 343.01; x += 1.5) box(M.alu, x - .05, x + .05, 0, 7.4, 4.68, 4.8);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const y of [2.6, 5.0]) box(M.alu, 331, 343, y - .04, y + .04, 4.68, 4.8);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.trim, 330.2, 343.8, 6.45, 6.75, 6.35, 8.7); for (let x = 331.5; x < 343; x += 2.2) { box(M.lamp, x - .12, x + .12, 6.43, 6.45, 7.8, 8.04); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   poolR(337, 8.3, 5.5, PN, .134, M.pool);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   put(M.hoard, new THREE.PlaneGeometry(11.8, 2.6).translate(337, 1.3 + .02, 5.16), false); box(M.dark, 331.1, 342.9, .02, 2.62, 4.98, 5.14); col(330.4, 343.6, 4.6, 5.2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.trim, 321.95, 352.05, 11, 11.25, -12.05, MF + .05);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z] of [[326, -6], [333, -3], [345, -7]]) { box(M.galv, x - 1, x + 1, 11.25, 12.3, z - .7, z + .7); box(M.dark, x - .5, x + .5, 12.3, 12.35, z - .5, z + .5); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   col(322, 352, -12, 6.05); occB(322, 352, -12, 6, 11);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the east corner: a café with an awning ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.plaster, 352.6, 367, 0, 7.4, -10, 5.2); box(M.trim, 352.5, 367.1, 7.4, 7.65, -10.1, 5.3);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   { const g = new THREE.PlaneGeometry(10, 3.4), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (1 + uv.getX(i)) / 2, 1 - (1 - uv.getY(i)) / 2); g.translate(359.5, 1.95, 5.21); put(M.shop, g, false); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 354.5; x <= 364.51; x += 2.5) box(M.alu, x - .04, x + .04, .25, 3.65, 5.18, 5.3);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.green, 354, 365, 3.75, 3.95, 5.2, 7.0); box(M.green, 354, 365, 3.4, 3.95, 6.95, 7.05);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let k = 0; k < 4; k++) win('z+', 5.2, 355 + k * 3.3, 4.9, 6.6, 1.3, [0, 1, 3, 0][k]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   poolR(359.5, 7.6, 4, PN, .134, M.pool); col(352.6, 367, -10, 5.3); occB(352.6, 367, -10, 5.2, 7.6);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [356.2, 362.8]) { cyl(M.iron, x, 8.2, .12, .86, .04); cyl(M.wood, x, 8.2, .86, .9, .38); for (const dx of [-.7, .7]) { cyl(M.iron, x + dx, 8.2, .12, .55, .03); cyl(M.wood, x + dx, 8.2, .55, .6, .2); } col(x - .9, x + .9, 7.8, 8.6); }
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- south side, west: two houses behind a garden wall ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 257, 303.5, 0, 2.2, 24.1, 24.4); box(M.trim, 256.95, 303.55, 2.2, 2.32, 24.05, 24.45); col(257, 303.5, 24.05, 24.45);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const gx of [272, 292.5]) {
     box(M.iron, gx - 1.5, gx + 1.5, .05, 2.0, 24.02, 24.08); for (let x = gx - 1.35; x < gx + 1.4; x += .19) box(M.galv, x - .015, x + .015, .15, 1.9, 23.99, 24.03);
     for (const x of [gx - 1.75, gx + 1.75]) { box(M.stone, x - .28, x + .28, 0, 2.7, 23.9, 24.5); box(M.trim, x - .33, x + .33, 2.7, 2.82, 23.85, 24.55); box(M.lantern, x - .1, x + .1, 2.86, 3.16, 24.1, 24.3); box(M.iron, x - .13, x + .13, 3.16, 3.2, 24.07, 24.33); wash('z-', 23.9, x, .4, 2.7, 1.4); poolR(x, 23.2, 2.4, PS, .134, M.pool); }
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(262, 280, 27, 39, 'z-', 42, [0, 1, 0, 2], [1, 0, 0, 3]); house(284, 300, 27, 39, 'z-', 43, [1, 0, 3, 0], [0, 2, 1, 0]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubPalm(put, M, 266, 26, 8.6, 23); hubPalm(put, M, 296.5, 25.9, 7.8, 24); hubPalm(put, M, 277.5, 25.8, 9.4, 25);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   occB(262, 300, 27, 39, 8);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the office tower (x 304–324, z 22.5–40) ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const OZ = 22.5;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.trim, 309.8, 318.2, 3.7, 4.0, 20.2, OZ + .3); for (let x = 310.6; x < 318; x += 1.4) box(M.lamp, x - .11, x + .11, 3.68, 3.7, 20.9, 21.13);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   poolR(314, 21.0, 4.2, PS, .134, M.pool);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* the office entrance (8 Dec 2026, owner: "the office tower has no doors"): a glass vestibule under the canopy with
      automatic sliding doors that open as you walk up (HUB.door, moved in hubFx), inner doors, a lit lobby behind them
      (a painted backdrop: lifts, the reception desk on a timber slat wall, a plant, the green exit sign) and mats */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   {
     const VZ = 21.4, X0 = 311.9, X1 = 316.1, DL = 312.9, DR = 315.1, DH = 2.6, RH = 3.3, FZ = OZ + .2;
     const ENT_TXT = 'Main entrance'; // sign text stays in one place for the language switch
@@ -8011,12 +8129,14 @@ function hubBuild() {
     };
     HUB.door = { L: leaf(-1), R: leaf(1), k: 0, x0: 314, open: 1.0 };
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the office building (9 Dec 2026, owner: "5 floors, the first a reception with a receptionist, two
      ordinary company floors, then the office and the server room; from outside it must read as 5 floors"). x 304–324,
      z 22.5–40. Floor levels BLD_Y. Floors 1–3 are built here and you walk in through the sliding doors: their colliders
      carry bf (the building floor) and the camera uses BLD.occF[floor] inside. Floors 4 and 5 are the office scene, reached
      with the lift (bldVisit). Outside: a limestone frame, a pier every 2.5 m and a band at every floor, glass set back
      between them; the ground floor is clear glass onto the real lobby; a thin roof blade and the name on the parapet. */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   {
     const Yf = BLD_Y, TOPY = BLD_TOP, T = BLD_TXT, GX0 = 304.2, GX1 = 323.8, GZ0 = OZ + .2, GZ1 = 39.8;
     const bcol = (x0, x1, z0, z1, bf, h) => own.push({ x0, x1, z0, z1, bf, h });
@@ -8279,40 +8399,68 @@ function hubBuild() {
     mk({ x: 314.2, z: 37.6, yaw: -Math.PI / 2, sit: 0, task: 'talk', shirt: 0xf2f2ee, pants: 0x3b3b3b, skin: 0xe8c3a0, hair: 0x9a9a9a }, 3);
     BLD.on = true; bldSetF(1);
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of [[304.6, 308.2], [319.8, 323.4]]) { box(M.stoneL, a, b, .12, .62, 19.3, 20.3); box(M.soil, a + .08, b - .08, .6, .64, 19.38, 20.22); hubBush(put, M.bush, (a + b) / 2, .95, 19.8, 1.7, .4, .45, 40, hRng(a | 0)); col(a, b, 19.3, 20.3); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 308.8; x <= 319.3; x += 1.5) if (x < 310.4 || x > 317.6) { cyl(M.iron, x, 19.15, .12, 1.0, .07); cyl(M.trim, x, 19.15, .8, .86, .072); col(x - .1, x + .1, 19.05, 19.25); }
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- a small park between the tower and the industrial site: the assembly point ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of [[325, 331], [332.5, 337.5]]) { box(M.stoneL, a, b, .12, .55, 21.2, 24.3); box(M.soil, a + .1, b - .1, .53, .57, 21.3, 24.2); hubBush(put, M.bush, (a + b) / 2, .85, 22.75, (b - a) / 2 - .2, .35, 1.3, 46, hRng(a * 3 | 0)); col(a, b, 21.2, 24.3); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubPalm(put, M, 328, 22.7, 8.8, 26, .55); hubPalm(put, M, 335, 22.8, 7.6, 27, .55);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   cyl(M.galv, 331.75, 20.6, .12, 2.6, .045); box(M.galv, 331.4, 332.1, 1.5, 2.55, 20.64, 20.68); put(M.signAssembly, new THREE.PlaneGeometry(.68, 1.02).rotateY(Math.PI).translate(331.75, 2.03, 20.6), false); col(331.6, 331.9, 20.5, 20.7);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [327.3, 335.6]) { box(M.wood, x - .9, x + .9, .5, .56, 20.35, 20.75); box(M.wood, x - .9, x + .9, .62, 1.0, 20.72, 20.78); for (const dx of [-.75, .75]) box(M.iron, x + dx - .04, x + dx + .04, .12, .52, 20.4, 20.75); col(x - .9, x + .9, 20.3, 20.8); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   cyl(M.dark, 329.6, 20.55, .12, .95, .24); cyl(M.galv, 329.6, 20.55, .95, 1.0, .26); col(329.35, 329.85, 20.3, 20.8);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(325, 337.5, 28.5, 40, 'z-', 44, [1, 0, 0, 2], [0, 3, 1, 0], 3); occB(325, 337.5, 28.5, 40, 11);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the industrial site (x 338–366): fence, gate, barrier, guard hut, warehouse, tanks ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const FZ = 23.45;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 338; x <= 366.01; x += 2.5) if (x < 349.5 || x > 354.5) { box(M.galv, x - .05, x + .05, 0, 2.6, FZ - .05, FZ + .05); box(M.galv, x - .02, x + .02, 2.6, 2.95, FZ - .3, FZ - .26); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [a, b] of [[338, 349.6], [354.4, 366]]) { put(M.chain, new THREE.PlaneGeometry(b - a, 2.45).translate((a + b) / 2, 1.3, FZ)); for (const y of [.12, 2.55]) box(M.galv, a, b, y - .02, y + .02, FZ - .03, FZ + .03); for (const y of [2.7, 2.82, 2.94]) box(M.iron, a, b, y - .006, y + .006, FZ - .3, FZ - .29); col(a, b, FZ - .1, FZ + .1); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [349.85, 354.15]) { box(M.yellow, x - .25, x + .25, 0, 4.2, FZ - .25, FZ + .25); col(x - .25, x + .25, FZ - .25, FZ + .25); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.yellow, 349.6, 354.4, 4.2, 4.45, FZ - .2, FZ + .2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.yellow, 350.1, 353.9, .1, .2, FZ - .04, FZ + .04); box(M.yellow, 350.1, 353.9, 2.3, 2.4, FZ - .04, FZ + .04); put(M.chain, new THREE.PlaneGeometry(3.8, 2.1).translate(352, 1.25, FZ)); col(350.1, 353.9, FZ - .1, FZ + .1);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.red, 348.9, 349.3, 0, 1.1, FZ - 1.0, FZ - .6); box(M.kerbR, 349.1, 354.0, .95, 1.05, FZ - .85, FZ - .75, 2); col(348.9, 349.3, FZ - 1.0, FZ - .6);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.plasterW, 355, 358, 0, 2.8, 24.2, 27); box(M.trim, 354.8, 358.2, 2.8, 2.98, 24.0, 27.2); win('z-', 24.2, 356.5, 1.0, 2.2, 1.8, 1, M.dark); box(M.lampCool, 356.2, 356.8, 2.6, 2.64, 23.95, 24.1);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.corr, 339, 357, 0, 8.5, 30, 44); box(M.galv, 338.8, 357.2, 8.5, 8.8, 29.8, 44.2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   plane(M.shutterG, 6, 5, Math.PI, 347.5, 2.5, 29.98); box(M.dark, 344.4, 350.6, 5, 5.3, 29.8, 30);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [342, 353]) { box(M.dark, x - .25, x + .25, 6.2, 6.5, 29.6, 30); box(M.lampCool, x - .2, x + .2, 6.18, 6.2, 29.65, 29.95); wash('z-', 30, x, 1, 6.2, 3); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const z of [31, 38]) {
     cyl(M.tank, 361.5, z, 0, 9, 2.4, 2.4, 32, false); put(M.tank, new THREE.SphereGeometry(2.4, 32, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, .3, 1).translate(361.5, 9, z), false);
     for (const y of [3, 6]) put(M.galv, new THREE.TorusGeometry(2.42, .03, 6, 40).rotateX(Math.PI / 2).translate(361.5, y, z), false);
     box(M.galv, 359.02, 359.08, 0, 9.3, z - .25, z - .21); box(M.galv, 359.02, 359.08, 0, 9.3, z + .21, z + .25); for (let y = .3; y < 9.2; y += .3) box(M.galv, 359.0, 359.06, y - .015, y + .015, z - .23, z + .23);
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   cyl(M.galv, 361.5, 34.5, 1.2, 1.4, .15); put(M.galv, new THREE.CylinderGeometry(.15, .15, 2.2, 10).rotateX(Math.PI / 2).translate(361.5, 1.3, 34.5), false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [343, 362]) { cyl(M.galv, x, 28.4, 0, 9, .1, .07); box(M.dark, x - .4, x + .4, 9, 9.25, 28.1, 28.7); box(M.lampCool, x - .35, x + .35, 8.98, 9, 28.15, 28.65); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   put(M.signVol, new THREE.PlaneGeometry(1.6, .8).rotateY(Math.PI).translate(346.2, 1.55, FZ - .04), false);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   occB(339, 357, 30, 44, 8.8);
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- street lamps, palms in planters, hydrants, crossing signs ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const lampPost = (x, north) => {
     const z = north ? 10.0 : 19.0, s = north ? 1 : -1, ze = z + s * 1.85;
     cyl(M.galv, x, z, .12, .5, .17, .15, 12); cyl(M.galv, x, z, .5, 8.1, .1, .065, 12);
@@ -8320,32 +8468,50 @@ function hubBuild() {
     rbox(M.dark, x - .17, x + .17, 8.27, 8.43, ze - .38, ze + .38, .05); box(M.lamp, x - .13, x + .13, 8.255, 8.27, ze - .32, ze + .32);
     pool(x, ze, 5.5); col(x - .18, x + .18, z - .18, z + .18);
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   [230, 247, 263.5, 276, 291, 309, 326.5, 345, 361, 380, 396].forEach(x => lampPost(x, true));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   [243, 264.5, 281, 297, 319.5, 333.5, 346.5, 363, 383].forEach(x => lampPost(x, false));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z, H, sd] of [[260.5, 22.9, 8.4, 31], [287.4, 22.9, 9.2, 32]]) { cyl(M.stoneDk, x, z, .12, .55, .75, .7, 20); cyl(M.soil, x, z, .55, .58, .66, .66, 20); hubPalm(put, M, x, z, H, sd, .55); col(x - .75, x + .75, z - .75, z + .75); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const hydrant = (x, z) => {
     cyl(M.red, x, z, .12, .2, .17, .17, 16); cyl(M.red, x, z, .2, .85, .12, .11, 16); cyl(M.trim, x, z, .66, .72, .118, .118, 16);
     put(M.red, new THREE.SphereGeometry(.12, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(x, .85, z)); cyl(M.red, x, z, .95, 1.0, .03, .03, 6);
     for (const s of [-1, 1]) { put(M.red, new THREE.CylinderGeometry(.05, .05, .16, 12).rotateZ(Math.PI / 2).translate(x + s * .17, .55, z)); put(M.galv, new THREE.CylinderGeometry(.06, .06, .03, 12).rotateZ(Math.PI / 2).translate(x + s * .26, .55, z)); }
     col(x - .2, x + .2, z - .2, z + .2);
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hydrant(290, 9.75); hydrant(326, 19.3);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const pole = (x, z, m, w, h, ry) => { cyl(M.galv, x, z, .12, 2.9, .04); box(M.galv, x - w / 2 * Math.abs(Math.cos(ry)) - .02, x + w / 2 * Math.abs(Math.cos(ry)) + .02, 2.9 - h, 2.92, z - .03, z + .03); put(m, new THREE.PlaneGeometry(w, h).rotateY(ry).translate(x + Math.sin(ry) * .04, 2.92 - h / 2, z + Math.cos(ry) * .04), false); col(x - .08, x + .08, z - .08, z + .08); };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   pole(304.4, 10.0, M.signCross, .7, .7, -Math.PI / 2); pole(317.3, 19.0, M.signCross, .7, .7, Math.PI / 2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z] of [[305.2, 9.2], [313.0, 9.2], [305.2, 19.8], [311.3, 19.8]]) { cyl(M.iron, x, z, .12, 1.0, .07); cyl(M.trim, x, z, .8, .86, .072); col(x - .1, x + .1, z - .1, z + .1); }
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- both ends: the street now runs on to the avenues (the old road-closed barriers are gone) ---------------- */
   // west end: the station's neighbour and houses opposite; east end: shops and houses; a building closes each vista
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.plaster, 236, 259.6, 0, 7.2, -8, 5.2); box(M.trim, 235.9, 259.7, 7.2, 7.45, -8.1, 5.3); MB.push([236, 259.6, -8, 5.2]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let k = 0; k < 6; k++) { win('z+', 5.2, 238.5 + k * 3.8, 1.3, 3.0, 1.4, [0, 1, 0, 3, 1, 0][k]); win('z+', 5.2, 238.5 + k * 3.8, 4.6, 6.3, 1.4, [1, 0, 2, 0, 0, 1][k]); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(231, 245, 26, 38, 'z-', 45, [0, 0, 1], [1, 3, 0]); house(246, 256.5, 26, 37, 'z-', 46, [1, 0], [0, 2]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   box(M.stone, 230, 256.9, 0, 2.2, 24.6, 24.9);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(368, 382, -10, 3.5, 'z+', 47, [0, 1, 0], [3, 0, 1]); house(384, 398, -10, 3.5, 'z+', 48, [1, 0, 2], [0, 1, 0]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(369, 384, 26, 38, 'z-', 49, [0, 3, 1], [1, 0, 0]); house(386, 395.4, 26, 38, 'z-', 50, [0, 1], [2, 0]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(214.4, 235.6, -9, 5.4, 'z+', 87, [0, 1, 0, 3], [1, 0, 2, 0]); house(398.6, 411.6, -10, 4.2, 'z+', 88, [1, 0], [0, 1]); // close the avenues' view north
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- the wider grid (9 Dec 2026): two avenues, a back street, a far street, a lane, three more blocks ---------------- */
   // pavements are slabs with rounded corners (the slab's side is the kerb)
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const slab = (pts, hole) => {
     const P = [];
     pts.forEach((c, i) => {
@@ -8366,22 +8532,33 @@ function hubBuild() {
       put(gr.materialIndex ? M.kerb : M.paver, o);
     }
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   slab([[226, 18.5, 6], [226, 50, 6], [400, 50, 6], [400, 18.5, 6], [394, 18.5, 0], [394, 24.6, 0], [396, 24.6, 0], [396, 46, 0], [230, 46, 0], [230, 24.6, 0], [232, 24.6, 0], [232, 18.5, 0]]); // block 1: avenue sides and back
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   slab([[214, 18.5, 0], [214, 108, 0], [412, 108, 0], [412, 18.5, 0], [408, 18.5, 4], [408, 104, 0], [218, 104, 0], [218, 18.5, 4]]); // the outer edge
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   slab([[226, 58, 6], [309, 58, 6], [309, 96, 6], [226, 96, 6]], [230, 305, 62, 92]); // block 2
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   slab([[317, 58, 6], [400, 58, 6], [400, 96, 6], [317, 96, 6]], [321, 396, 62, 92]); // block 3
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const r of HR.road.slice(1)) box(M.asph, r[0], r[1], -.3, 0, r[2], r[3]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [px, pz, sx, sz, R] of HR.fil) box(M.asph, Math.min(px, px + sx * R), Math.max(px, px + sx * R), -.3, 0, Math.min(pz, pz + sz * R), Math.max(pz, pz + sz * R));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let z = 23; z < 101; z += 6) if (z + 3 < 49 || z > 59) for (const x of [222, 404]) mk(M.paint, x - .07, x + .07, z, z + 3);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let x = 231; x < 396; x += 6) for (const z of [54, 100]) mk(M.paint, x, x + 3, z - .07, z + .07);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (let z = 62; z < 92; z += 6) mk(M.paint, 312.93, 313.07, z, z + 3);
   // light: a warm pool clipped to each road and pavement it falls on
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const poolXZ = (cx, cz, r, b, y, m = M.pool) => {
     const x0 = Math.max(cx - r, b[0]), x1 = Math.min(cx + r, b[1]), z0 = Math.max(cz - r, b[2]), z1 = Math.min(cz + r, b[3]); if (x1 <= x0 || z1 <= z0) return;
     const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2).translate((x0 + x1) / 2, y, (z0 + z1) / 2), p = g.attributes.position, uv = g.attributes.uv;
     for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - cx) / (2 * r) + .5, (p.getZ(i) - cz) / (2 * r) + .5);
     put(m, g, false);
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const lampG = (x, z, dx, dz) => { // a street lamp at x, z, its arm reaching over the road towards (dx, dz)
     const ex = x + dx * 1.85, ez = z + dz * 1.85, hx = dx ? .38 : .17, hz = dz ? .38 : .17;
     cyl(M.galv, x, z, .12, .5, .17, .15, 12); cyl(M.galv, x, z, .5, 8.1, .1, .065, 12);
@@ -8390,26 +8567,41 @@ function hubBuild() {
     for (const b of HR.road) poolXZ(ex, ez, 5.5, b, .014); for (const b of HR.pave) poolXZ(ex, ez, 5.5, b, .134);
     col(x - .18, x + .18, z - .18, z + .18);
   };
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const z of [33, 54, 75, 95]) { lampG(216, z, 1, 0); lampG(410, z, -1, 0); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [245, 290, 340, 385]) lampG(x, 48, 0, 1);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [267, 362]) lampG(x, 60, 0, -1);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const z of [70, 86]) lampG(307, z, 1, 0);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [250, 285, 340, 380]) lampG(x, 94, 0, 1);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const x of [240, 290, 340, 390]) lampG(x, 106, 0, -1);
   // cars parked along the new streets
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [k, c, mt, x, z, ry] of [['sedan', 0x3d5a80, .5, 262, 51.3, 0], ['suv', 0xd8d4c8, .2, 355, 56.7, Math.PI], ['suv', 0x2b2d31, .5, 282, 97.3, 0], ['sedan', 0xb8bcc2, .6, 372, 102.7, Math.PI], ['sedan', 0xf2f1ec, .1, 244, 102.7, Math.PI]]) {
     const car = hubCar(k, c, mt); car.rotation.y = ry; car.position.set(x, 0, z); bake(car); col(x - 2.45, x + 2.45, z - 1.0, z + 1.0); occB(x - 2.4, x + 2.4, z - .95, z + .95, 1.5);
   }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const gwall = (x0, x1, z0, z1, h = 1.8) => { box(M.stone, x0, x1, 0, h, z0, z1); box(M.trim, x0 - .04, x1 + .04, h, h + .1, z0 - .04, z1 + .04); };
   // block 1: a garden wall round the back of the old south side, so the new back street has a tidy edge
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   gwall(230.1, 396, 45.5, 45.8, 2.2); gwall(230.1, 230.4, 24.9, 45.5, 2.2); gwall(395.6, 395.9, 24.9, 45.5, 2.2);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   hubPalm(put, M, 252, 43.5, 8.2, 71); hubPalm(put, M, 300, 43.2, 9.0, 72); hubPalm(put, M, 380, 43.6, 7.8, 73);
 
   // block 2 (x 230-305, z 62-92): a mosque with a dome and a minaret, the grid's landmark, between two pairs of houses
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   gwall(230.2, 250.5, 62.2, 62.5); gwall(230.2, 250.5, 91.5, 91.8); gwall(230.2, 230.5, 62.5, 91.5); gwall(250.2, 250.5, 62.5, 91.5);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   gwall(285.5, 304.8, 62.2, 62.5); gwall(285.5, 304.8, 91.5, 91.8); gwall(304.5, 304.8, 62.5, 91.5); gwall(285.5, 285.8, 62.5, 91.5);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(232, 248.5, 64, 76, 'z-', 81, [0, 1, 0], [1, 0]); house(232, 248.5, 78, 90, 'z+', 82, [1, 0, 3], [0, 1]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(287.5, 303, 64, 76, 'z-', 83, [3, 0, 1], [0, 2]); house(287.5, 303, 78, 90, 'z+', 84, [0, 1, 0], [1, 0]);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   {
     const X = 268, mx = 282, mz = 66.2;
     box(M.conc, 250.5, 285.5, -.3, .1, 62.2, 91.8);
@@ -8446,6 +8638,7 @@ function hubBuild() {
   }
 
   // block 3 (x 321-396, z 62-92): a petrol station on the back street, a block of flats beside it and behind
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   {
     box(M.conc, 321, 352, -.3, .12, 62, 91.6); gwall(321, 352, 91.5, 91.8, 2.2);
     box(M.plasterW, 324, 349, 5.0, 5.9, 64.5, 76.5); box(M.red, 323.9, 349.1, 5.28, 5.72, 64.4, 76.6);
@@ -8468,21 +8661,29 @@ function hubBuild() {
   }
 
   // the outer edge: houses facing the avenues and the far street
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   [[28, 45, 91], [47, 64, 92], [66, 83, 93], [85, 102, 94]].forEach(([a, b, sd], i) => {
     house(200, 213.6, a, b, 'x+', sd, [0, 1, 0], [1, 0], i === 2 ? 3 : 2);
     house(412.4, 426, a, b, 'x-', sd + 10, [1, 0, 3], [0, 1], i === 1 ? 3 : 2);
   });
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   [[200, 224], [226, 248], [250, 272], [274, 296], [298, 320], [322, 344], [346, 368], [370, 392], [394, 426]].forEach(([a, b], i) =>
     house(a, b, 108.4, 120, 'z-', 110 + i, [i % 2, 0, 1, 0], [0, i % 3 === 0 ? 3 : 1, 0], i % 3 === 1 ? 3 : 2));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z, H, sd] of [[215.6, 46, 8.2, 121], [410.4, 64.5, 8.8, 122], [215.6, 84, 7.6, 123], [410.4, 26.5, 9.2, 124]]) { hubPalm(put, M, x, z, H, sd, .12); col(x - .35, x + .35, z - .35, z + .35); }
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   house(200, 214, 2, 26, 'x+', 51, [0, 1, 0, 3, 0], [1, 0, 0, 1, 2], 3); house(412, 426, 2, 27, 'x-', 52, [1, 0, 2, 0, 1], [0, 0, 1, 3, 0], 3);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z, H, sd] of [[233, 23.4, 8.6, 61], [252, 23.6, 7.4, 62], [372, 23.4, 9, 63], [392, 23.5, 8.2, 64], [366, 4.6, 8.4, 65], [275, -14, 10.5, 66], [306, -15.5, 11, 67], [344, -15, 10.2, 68], [318.5, -12, 9.4, 69]]) hubPalm(put, M, x, z, H, sd);
   // behind the north side: a row of houses over the walls; far away, the towers of the city
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   [[255, 270], [272, 286], [288, 304], [306, 320], [324, 340], [342, 356], [358, 372]].forEach(([a, b], i) => house(a, b, -30, -17, 'z+', 70 + i, [i % 2, 0, 1], [0, i % 3 === 0 ? 3 : 1, 0]));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   for (const [x, z, w, d, h] of [[140, -30, 18, 18, 58], [125, 40, 22, 16, 76], [150, 75, 16, 16, 44], [480, -28, 20, 20, 66], [495, 40, 16, 18, 84], [470, 85, 18, 14, 50], [268, 215, 24, 20, 70], [355, 225, 20, 20, 58]]) {
     put(M.officeFar, new THREE.BoxGeometry(w, h, d).translate(x, h / 2, z)); box(M.dark, x - w / 2 - .4, x + w / 2 + .4, h, h + 2, z - d / 2 - .4, z + d / 2 + .4); box(M.beacon, x - .4, x + .4, h + 2, h + 2.6, z - .4, z + .4);
   }
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   function house(x0, x1, z0, z1, face, seed, gf = [0, 1], uf = [1, 0], floors = 2) {
     const H1 = 3.7, H2 = 3.4, ins = 1.0, s = face[1] === '+' ? 1 : -1, onZ = face[0] === 'z', fc = onZ ? (s > 0 ? z1 : z0) : (s > 0 ? x1 : x0), a0 = onZ ? x0 : z0, a1 = onZ ? x1 : z1;
     box(M.plaster, x0, x1, 0, H1, z0, z1); box(M.trim, x0 - .06, x1 + .06, H1, H1 + .2, z0 - .06, z1 + .06); MB.push([x0, x1, z0, z1]);
@@ -8499,8 +8700,11 @@ function hubBuild() {
     occB(x0, x1, z0, z1, top);
   }
 
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   /* ---------------- merge per material, the light, the occluders ---------------- */
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const env = hubEnv(), solids = [];
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   B.forEach((C, m) => C.forEach(L => {
     const g = mergeGeometries(L, false); if (!g) return; g.computeBoundingSphere();
     const o = new THREE.Mesh(g, m); o.matrixAutoUpdate = false; o.updateMatrix();
@@ -8508,17 +8712,27 @@ function hubBuild() {
     if ((m.isMeshStandardMaterial || m.isMeshPhysicalMaterial) && !m.envMap) { m.envMap = env; if (m.envMapIntensity === 1) m.envMapIntensity = .85; m.needsUpdate = true; }
     if (o.castShadow) { o.layers.set(SHC_LAYER); SHC.stat.push(o); } G.add(o); solids.push(o);
   }));
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   camera.layers.enable(SHC_LAYER); SHC.dirty = true;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   HUB.eng.root.traverse(o => { const m = o.material; if (o.isMesh && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial) && !m.envMap) { m.envMap = env; if (m.envMapIntensity === 1) m.envMapIntensity = .85; m.needsUpdate = true; } });
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const oc = new THREE.Mesh(mergeGeometries(occ, false), new THREE.MeshBasicMaterial()); oc.visible = false; G.add(oc); HUB.occl = [oc, HUB.engOcc];
   // a low warm sun from the west with long dusk shadows, and a cool fill from the sky behind
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const sun = new THREE.DirectionalLight(0xffa463, 2.4), tg = sun.target, sc = sun.shadow.camera, gl = GFX[gfxLevel] || GFX.ultra;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   tg.position.set(313, 0, 12); sun.position.copy(tg.position).addScaledVector(VSUN, 140);
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   sun.castShadow = true; sun.shadow.mapSize.set(gl.sun, gl.sun); sc.left = -80; sc.right = 80; sc.top = 42; sc.bottom = -42; sc.near = 20; sc.far = 320; sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   const fill = new THREE.DirectionalLight(0x8ea6dc, .35); fill.position.set(313 + 40, 30, 12 + 60); fill.target = tg;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   G.add(sun, tg, fill); HUB.sun = sun;
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   HUB.own = own; HUB.fx = FX; HUB.mapB = MB;
   // signs: canvas text, so a later language switch can redraw them without a new model
+  if (Y && !Y.fast && performance.now() - Y.t > 10) await Y.f();
   HUB_B.forEach(b => {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256;
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = ANISO;
@@ -8941,8 +9155,30 @@ function depEnd() {
 // start the street's download while the player is still on the title and the firefighter bay
 function hubPrefetch() {
   if (HUBLD.pre || VILLA.g || VILLA.loading || !HUB.use()) return; HUBLD.pre = true;
-  for (const f of [moName('villa.glb'), moName('family.glb'), 'villa_lm.jpg']) { const u = assetUrl(f); if (u && !u.startsWith('data:')) fetch(u).then(r => r.arrayBuffer()).catch(() => {}); }
+  const get = u => u && !u.startsWith('data:') ? fetch(u).then(r => r.arrayBuffer()).catch(() => {}) : Promise.resolve();
+  const first = [moName('villa.glb'), moName('family.glb'), 'villa_lm.jpg'].map(f => get(assetUrl(f)));
+  txWarm();
+  // then, while the film plays (the network is idle there), everything the street opens with (about 15 MB): it waits in the cache
+  Promise.all(first).then(() => {
+    const props = PROP_NAMES.map(n => assetUrl(propFile(n)));
+    const list = [...new Set(LATER.urls.concat(props, [assetUrl(moName('hazards.glb'))]))];
+    let i = 0; const next = () => { if (i < list.length) get(list[i++]).then(next); };
+    next(); next(); next();
+  });
 }
+// the same arguments as in hubMats(): each result is kept (HW.tx), so hubMats() later only picks them up
+const TX_WARM = [() => txAsphalt(), () => txPaver(), () => txStone(), () => txSand(), () => txCorr(), () => hubSignTextures(), () => txShutter('shutR', [.56, .09, .07]),
+  () => txShutter('shutG', [.62, .64, .66]), () => txTrunk(), () => txWorn(), () => txOffice(), () => txShops(), () => txWindows(), () => txFrond()];
+function txWarm(seen = 0) {
+  if (HUB.on) return;
+  if (!TX_WARM.length) { const pk = $('#pick'); if (pk && !pk.hidden && !DEP.on) hubPrebuild(true); return; }
+  const pk = $('#pick'), on = pk && !pk.hidden && !DEP.on;
+  if (!on || seen < 3) return setTimeout(() => txWarm(on ? seen + 1 : 0), 500); // 1.5 s on the bay first
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  idle(() => { try { TX_WARM.shift()(); } catch (e) {} setTimeout(() => txWarm(seen), 120); }, { timeout: 800 });
+}
+// a small helper in the background (sw.js) keeps the game's files on this computer, so the next visit opens at once
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !FLAGS.has('nosw')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 function hubOpen(at) {
   ['#mc', '#brief', '#end', '#title', '#pass', '#pick'].forEach(s => { const e = $(s); if (e) e.hidden = true; });
   if (!VILLA.g) {
@@ -8950,9 +9186,14 @@ function hubOpen(at) {
     villaLoad().then(ok => { if (S.mode !== 'hubload') { hubLdHide(true); return; } if (ok) hubOpen(at || 'station'); else { hubLdHide(true); toast('The street could not load. Here is the mission list instead.', 'bad', 4500); openMC(); } });
     return;
   }
+  if (!HUB.built) { // still being built on the bay (or not started): finish it at full speed under the cover
+    S.mode = 'hubload'; document.body.className = 'brief'; hubLdShow();
+    hubPrebuild(false).then(ok => { if (S.mode !== 'hubload') { hubLdHide(true); return; } if (ok) hubOpen(at || 'station'); else { hubLdHide(true); toast('The street could not load. Here is the mission list instead.', 'bad', 4500); openMC(); } });
+    return;
+  }
   const first = !HUB.on;
   if (first) {
-    villaEnter(); if (!HUB.g) hubBuild(); HUB.g.visible = true;
+    villaEnter(); HUB.g.visible = true;
     (VILLA.outside || []).forEach(o => { if (o.userData.nb || o.userData.win) o.visible = false; });
     HUB.cols = VILLA.cols.concat(HUB.own); HUB.occ = VILLA.occ.concat(HUB.occl); HUB.on = true;
     if (VILLA.bulbs) VILLA.bulbs.count = VILLA.bulbsN - VILLA.bulbsSL;
@@ -8961,8 +9202,46 @@ function hubOpen(at) {
   if (first || at) { HUB.last = at || HUB.last || 'station'; hubSpawn(HUB.last); bldSetF(1); }
   VISIT.on = false; BLD.lab = '';
   HUB.board = null; HUB.near = null; document.body.className = 'playing hub';
-  hubSigns(); hubPanel(); $('#mapFloor').textContent = 'The street'; $('#map').classList.add('hubM'); hubLdHide(); if (LATER.on) setTimeout(ldFlush, 3000);
+  hubSigns(); hubPanel(); $('#mapFloor').textContent = 'The street'; $('#map').classList.add('hubM');
+  if (first && DEP.on) hubWarm().then(() => hubLdHide(true)); else { hubLdHide(); if (LATER.on) setTimeout(ldFlush, 3000); }
   if (first && HUB.last === 'station' && !HUB.told) { HUB.told = true; toast(coarse ? 'Walk to the gold marker with the joystick. Tap the sign by a door to go in.' : 'Walk to the gold marker (W A S D, Shift to run). Press E at a door to go in.', '', 5200); }
+}
+// the first street frame used to freeze for 2-4 s (shaders and textures sent to the graphics chip all at once, after the door was up)
+async function hubWarm() {
+  const T0 = performance.now(), wait = ms => new Promise(r => setTimeout(r, ms)), nextFrame = () => new Promise(r => requestAnimationFrame(r));
+  try {
+    HUB.warming = true;
+    ldFlush(); // already downloaded during the film, so it comes from the cache
+    const comp = renderer.compileAsync ? Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), wait(5000)]) : Promise.resolve();
+    while (PTX.ok < PTX.n && performance.now() - T0 < 3000) await wait(100);
+    const T1 = performance.now();
+    await comp;
+    const T2 = performance.now(); HUB.warmT = { photos: Math.round(T1 - T0), compile: Math.round(T2 - T0) };
+    const tex = new Set();
+    scene.traverseVisible(o => { (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => { for (const k in m) { const v = m[k]; if (v && v.isTexture && v.image) tex.add(v); } }); });
+    let t = performance.now();
+    for (const x of tex) { renderer.initTexture(x); if (performance.now() - t > 12) { await nextFrame(); t = performance.now(); } }
+    HUB.warmT.tex = Math.round(performance.now() - T2); HUB.warmT.n = tex.size;
+    await nextFrame(); const P0 = new Set(renderer.info.programs); const T3 = performance.now(); if (!CTX_LOST) composer.render(); HUB.warmNew = renderer.info.programs.filter(q => !P0.has(q)).map(q => q.name); HUB.warmT.frame = Math.round(performance.now() - T3); HUB.warmP = renderer.info.programs.length;
+  } catch (e) {}
+  HUB.warming = false;
+}
+async function hubTexUp() {
+  const tex = new Set();
+  VILLA.g.traverse(o => { (Array.isArray(o.material) ? o.material : o.material ? [o.material] : []).forEach(m => { for (const k in m) { const v = m[k]; if (v && v.isTexture && v.image) tex.add(v); } }); });
+  let t = performance.now();
+  for (const x of tex) {
+    if (HUB.on || DEP.on) return; // Start was pressed: hubWarm takes over under the door
+    try { renderer.initTexture(x); } catch (e) {}
+    if (performance.now() - t > 8) { await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); t = performance.now(); }
+  }
+}
+function hubPrebuild(bg) {
+  if (HUB.built) return Promise.resolve(true);
+  if (HUB.buildP) { if (!bg) HUB.buildY.fast = true; return HUB.buildP; }
+  const Y = HUB.buildY = { t: performance.now(), fast: !bg, f: () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))).then(() => { Y.t = performance.now(); }) };
+  return HUB.buildP = villaLoad().then(ok => ok ? hubBuild(Y).then(() => { HUB.built = true; if (bg && !Y.fast) hubTexUp(); return true; }) : false)
+    .catch(e => { console.warn('The street could not be built.', e); HUB.buildP = null; return false; });
 }
 function hubClose() {
   ldFlush(); if (!HUB.on) return;
@@ -13064,8 +13343,9 @@ if (coarse) {
 // graphics presets. Auto: Ultra on gaming / discrete graphics, Balanced on integrated graphics; steps down if the game stutters
 var Q = { part: coarse ? .6 : 1 };
 const RECTS = [];
-const GFX = { ultra: { pr: 1.5, ao: true, fs: 1024, sun: 4096, rect: 1, part: 1 }, high: { pr: 1.25, ao: true, fs: 512, sun: 2048, rect: 1, part: 1 }, balanced: { pr: 1, ao: false, fs: 0, sun: 2048, rect: 2, part: .7 } };
-const GFX_ORDER = ['ultra', 'high', 'balanced'];
+const GFX = { ultra: { pr: 1.5, ao: true, fs: 1024, sun: 4096, rect: 1, part: 1 }, high: { pr: 1.25, ao: true, fs: 512, sun: 2048, rect: 1, part: 1 }, balanced: { pr: 1, ao: false, fs: 0, sun: 2048, rect: 2, part: .7 },
+  low: { pr: 1, ao: false, fs: 0, sun: 1024, rect: 0, part: .55, smaa: false, bloomQ: true } };
+const GFX_ORDER = ['ultra', 'high', 'balanced', 'low'];
 let gfxLevel = 'ultra', gfxAuto = null;
 function detectGfx() {
   if (coarse) return 'balanced';
@@ -13074,36 +13354,72 @@ function detectGfx() {
   return 'ultra';
 }
 function setShadowSize(l, n) { if (l.shadow.mapSize.x !== n) { l.shadow.mapSize.set(n, n); if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; } } }
+const LOW_HEMI = .7; // with the ceiling rect lights off, the soft fill comes up so the office keeps its brightness
 function applyQuality() {
   gfxLevel = SETTINGS.gfx && SETTINGS.gfx !== 'auto' ? SETTINGS.gfx : (gfxAuto || (gfxAuto = detectGfx()));
   const G = GFX[gfxLevel] || GFX.ultra; Q.part = G.part * (coarse ? .85 : 1);
   setPR(FLAGS.has('lite') ? .5 : Math.min(devicePixelRatio, G.pr)); resize();
   if (HUB.sun) setShadowSize(HUB.sun, G.sun); // the street's sun follows the preset too
-  bloom.enabled = true; grade.enabled = true; smaa.enabled = true; gtao.enabled = G.ao;
+  bloom.enabled = true; grade.enabled = true; smaa.enabled = G.smaa !== false; gtao.enabled = G.ao;
+  if (!!bloom.quarter !== !!G.bloomQ) { bloom.quarter = !!G.bloomQ; resize(); }
   fireLight.castShadow = G.fs > 0; if (G.fs) setShadowSize(fireLight, G.fs);
   sun.castShadow = true; setShadowSize(sun, G.sun);
-  RECTS.forEach((l, i) => l.visible = G.rect === 1 || i % 2 === 0);
-  hemi.intensity = G.rect === 1 ? .42 : .52;
+  RECTS.forEach((l, i) => l.visible = G.rect === 1 || (G.rect === 2 && i % 2 === 0));
+  hemi.intensity = G.rect === 1 ? .42 : G.rect === 2 ? .52 : LOW_HEMI;
   smokeLayers.forEach(L => L.visible = true);
   if (VILLA.on) villaReapply();
 }
 let fpsAcc = 0, fpsN = 0, fpsLow = 0;
+const FT = [], TUNE = { lo: 0, hi: 0, t: 0, upAt: -1e9, downAt: -1e9, ban: false }, FPSI = {};
 function fpsTick(dtReal) {
-  fpsAcc += dtReal; fpsN++;
+  fpsAcc += dtReal; fpsN++; if (dtReal > 0 && dtReal < 1) FT.push(dtReal);
   if (fpsAcc < 1) return;
   const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
+  // the frame rate without loading hitches (frames over 100 ms left out): a hitch does not count as a slow computer
+  const ok = FT.filter(d => d < .1), med = ok.length > 5 ? ok.length / ok.reduce((a, b) => a + b, 0) : fps;
+  FT.sort((a, b) => a - b); const slow = FT.length ? 1 / FT[Math.floor((FT.length - 1) * .95)] : fps; FT.length = 0;
+  Object.assign(FPSI, { fps, med, slow }); devPanel();
   const el = $('#fps'); if (el) el.textContent = SETTINGS.fps ? Math.round(fps) + ' fps · ' + gfxLevel : '';
-  if ((SETTINGS.gfx || 'auto') !== 'auto' || document.hidden || !S || !(S.started || S.mode === 'hub') || S.paused || S.over || DEP.on || !$('#title').hidden) { fpsLow = 0; DYN.low = DYN.high = 0; return; }
-  fpsLow = fps < 28 ? fpsLow + 1 : 0;
-  const i = GFX_ORDER.indexOf(gfxLevel);
-  if (i === GFX_ORDER.length - 1) { // lowest preset: small resolution steps instead of a message
-    DYN.low = fps < 30 ? DYN.low + 1 : 0; DYN.high = fps > 52 ? DYN.high + 1 : 0;
-    const to = DYN.low >= 3 && DYN.s > .8 ? Math.max(.8, DYN.s - .1) : DYN.high >= 6 && DYN.s < 1 ? Math.min(1, DYN.s + .1) : DYN.s;
-    if (to !== DYN.s) { DYN.s = to; DYN.low = DYN.high = 0; setPR(DYN.base); }
+  if ((SETTINGS.gfx || 'auto') === 'auto' && !document.hidden && S && (S.started || S.mode === 'hub') && !S.paused && !S.over && !DEP.on && $('#title').hidden) {
+    TUNE.t++;
+    const lowT = coarse ? 27 : 40, highT = coarse ? 50 : 52, i = GFX_ORDER.indexOf(gfxLevel);
+    TUNE.lo = med < lowT ? TUNE.lo + 1 : 0; TUNE.hi = med >= highT ? TUNE.hi + 1 : 0;
+    if (TUNE.lo >= 2) { // slow for 2 s: a smaller picture first, then a lighter preset, then the smallest picture
+      TUNE.lo = TUNE.hi = 0;
+      if (DYN.s > .71) { DYN.s = Math.round(DYN.s * 10 - 1) / 10; setPR(DYN.base); }
+      else if (i < GFX_ORDER.length - 1) { if (TUNE.t - TUNE.upAt < 30) TUNE.ban = true; gfxAuto = GFX_ORDER[i + 1]; DYN.s = .9; TUNE.downAt = TUNE.t; applyQuality(); }
+      else if (DYN.s > .61) { DYN.s = .6; setPR(DYN.base); }
+    } else if (TUNE.hi >= 4) { // smooth for 4 s: a sharper picture, then (after 20 s, once) a richer preset
+      TUNE.hi = 0;
+      if (DYN.s < .99) { DYN.s = Math.min(1, Math.round(DYN.s * 10 + 1) / 10); setPR(DYN.base); }
+      else if (i > 0 && !coarse && !TUNE.ban && TUNE.t - TUNE.downAt > 20) { gfxAuto = GFX_ORDER[i - 1]; DYN.s = .8; TUNE.upAt = TUNE.t; applyQuality(); }
+    }
     return;
   }
-  if (fpsLow >= 4 && i < GFX_ORDER.length - 1) { gfxAuto = GFX_ORDER[i + 1]; fpsLow = -4; applyQuality(); toast('Graphics set to ' + gfxAuto[0].toUpperCase() + gfxAuto.slice(1) + ' to keep the drill smooth. You can change this in Settings.', '', 3600); }
-}function mergeStatic() {
+  TUNE.lo = TUNE.hi = 0;
+}
+// ?fps=1: a small panel for testing on real devices (frame rate, preset, resolution, the graphics chip the browser really uses)
+const DEV_TXT = { gpu: 'Graphics chip', igpu: 'The browser is using the built-in graphics chip. On a gaming laptop: Windows Settings > Display > Graphics > Chrome > High performance.',
+  cap: 'The frame rate looks held at 30: check that Energy Saver (Chrome) and battery saver (Windows) are off and the charger is in.' };
+let devEl = null, devGpu = null;
+function devPanel() {
+  if (!FLAGS.has('fps')) return;
+  if (!devEl) {
+    devEl = document.createElement('div'); devEl.id = 'devPanel';
+    devEl.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;pointer-events:none;max-width:min(420px,90vw);padding:8px 10px;border-radius:8px;background:rgba(10,12,16,.82);color:#e8edf2;font:12px/1.4 system-ui,sans-serif;white-space:pre-line';
+    document.body.appendChild(devEl);
+    try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); devGpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { devGpu = '?'; }
+  }
+  const f = Math.round(FPSI.fps), m = Math.round(FPSI.med), lo = Math.round(FPSI.slow);
+  const lines = [f + ' fps (without hitches ' + m + ', slowest 5 % ' + lo + ')',
+    'Quality ' + gfxLevel + (SETTINGS.gfx === 'auto' || !SETTINGS.gfx ? ' (auto)' : '') + ' · resolution ' + Math.round(DYN.s * 100) + ' % · pixels ' + renderer.domElement.width + '×' + renderer.domElement.height,
+    DEV_TXT.gpu + ': ' + devGpu,
+    'Screen ' + screen.width + '×' + screen.height + ' ×' + (devicePixelRatio || 1) + ' · cores ' + (navigator.hardwareConcurrency || '?') + (navigator.deviceMemory ? ' · memory ' + navigator.deviceMemory + ' GB' : '')];
+  if (/Intel|UHD|Iris|Radeon\(TM\) Graphics/i.test(devGpu) && !coarse) lines.push(DEV_TXT.igpu);
+  if (!coarse && m >= 28 && m <= 32 && FPSI.fps < 33) lines.push(DEV_TXT.cap);
+  devEl.textContent = lines.join('\n');
+}
+function mergeStatic() {
   applyBoxUV();
   scene.updateMatrixWorld(true);
   const dyn = o => { for (let p = o; p; p = p.parent) if (p.userData.dynamic) return true; return false; };
@@ -13637,7 +13953,7 @@ function frame(now) {
   fpsTick(real);
   update(dt); offLights();
   grade.uniforms.uTime.value = (now * .001) % 50;
-  const covered = !$('#title').hidden && (frame.n = (frame.n || 0) + 1) > 2;
+  const covered = (!$('#title').hidden && (frame.n = (frame.n || 0) + 1) > 2) || HUB.warming || (DEP.on && DEP.t >= DEP_T.cover && !DEP.R);
   if (!CTX_LOST && !covered && stage.clientWidth > 0 && stage.clientHeight > 0) composer.render();
   requestAnimationFrame(frame);
 }
